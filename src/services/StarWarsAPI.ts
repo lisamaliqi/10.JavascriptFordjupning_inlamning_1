@@ -1,0 +1,37 @@
+/**
+ * Star Wars API
+ *
+ * https://swapi.thehiveresistance.com/api
+ */
+
+import axios from "axios";
+import { FilmsResponse } from "../types/Films.types";
+
+
+
+const instance = axios.create({
+	baseURL: "https://swapi.thehiveresistance.com/api",
+	timeout: 5000,
+	headers: {
+		Accept: "application/json",
+		"Content-Type": "application/json",
+	},
+});
+
+
+
+const get = async <T>(endpoint: string) => {
+	const res = await instance.get<T>(endpoint);
+	return res.data;
+};
+
+
+/**
+ * Get all films 
+ */
+export const getFilms = async (query: string = "", page: number = 1) => {
+	const url = query
+		? `/films/?search=${query}&page=${page}` //if user types in a query -> search for that query
+		: `/films/?page=${page}`; //if user DO NOT type in query -> search for all films
+	return get<FilmsResponse>(url);
+};
