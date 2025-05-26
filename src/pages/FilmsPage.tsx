@@ -1,12 +1,10 @@
-import axios from "axios";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Form, ListGroup } from "react-bootstrap";
+import { Alert, ListGroup } from "react-bootstrap";
 import { FilmsResponse } from "../types/Films.types";
 import { getFilms } from "../services/StarWarsAPI";
+import SearchForm from "../components/SearchForm";
 
 const FilmsPage = () => {
-
-    const pageName: string = 'film'; //FIX THIS (prop???)
 
     const [error, setError] = useState<string | false>(false);
 	const [isLoading, setIsLoading] = useState(false);
@@ -68,27 +66,13 @@ const FilmsPage = () => {
     return (
         <>
             <h1>FILMS</h1>
-			<Form className="mb-4" onSubmit={handleSubmit}>
-				<Form.Group className="mb-3" controlId="searchQuery">
-					<Form.Label>Search for a {pageName}</Form.Label>
-					<Form.Control
-						onChange={e => setInputSearch(e.target.value)}
-						placeholder="Your search query, enter you must"
-						type="text"
-						value={inputSearch}
-						required
-					/>
-				</Form.Group>
 
-				<div className="d-flex justify-content-end">
-					<Button
-						type="submit"
-						variant="success"
-					>
-						Search
-					</Button>
-				</div>
-			</Form>
+			<SearchForm 
+				handleSubmit={handleSubmit}
+				pageName="film"
+				setInputSearch={setInputSearch}
+				inputSearch={inputSearch}
+			/>
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
