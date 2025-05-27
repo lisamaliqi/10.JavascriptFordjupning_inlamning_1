@@ -20,12 +20,12 @@ function App() {
 				<Routes>
 					<Route path="/" element={<HomePage />} />
 
-					<Route path="/films" element={<FilmsPage />} />
-					<Route path="/people" element={<PeoplePage />} />
-					<Route path="/planets" element={<PlanetsPage />} />
-					<Route path="/species" element={<SpeciesPage />} />
-					<Route path="/starships" element={<StarshipsPage />} />
-					<Route path="/vehicles" element={<VehiclesPage />} />
+					<Route path="/films/" element={<FilmsPage />} />
+					<Route path="/people/" element={<PeoplePage />} />
+					<Route path="/planets/" element={<PlanetsPage />} />
+					<Route path="/species/" element={<SpeciesPage />} />
+					<Route path="/starships/" element={<StarshipsPage />} />
+					<Route path="/vehicles/" element={<VehiclesPage />} />
 
 					<Route path="*" element={<NotFoundPage />} />
 				</Routes>
