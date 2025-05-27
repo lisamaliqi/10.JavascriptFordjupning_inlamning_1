@@ -3,6 +3,7 @@ import { People } from "./People.types";
 import { Planet } from "./Planets.types";
 import { Specie } from "./Species.types";
 import { Starship } from "./Starships.types";
+import { Vehicle } from "./Vehicles.types";
 
 export interface Film {
     id: number;
@@ -18,7 +19,7 @@ export interface Film {
     characters: People[];
     planets: Planet[];
     starships: Starship[];
-    // vehicles:
+    vehicles: Vehicle[];
     species: Specie[]
     characters_count: number;
     planets_count: number;

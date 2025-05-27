@@ -3,6 +3,7 @@ import { Link } from "./Links.types";
 import { Planet } from "./Planets.types";
 import { Specie } from "./Species.types";
 import { Starship } from "./Starships.types";
+import { Vehicle } from "./Vehicles.types";
 
 
 export interface People {
@@ -23,7 +24,7 @@ export interface People {
     films: Film[]
     species: Specie[];
     starships: Starship[];
-    // vehicles:
+    vehicles: Vehicle[];
     films_count: number;
     species_count: number; 
     starships_count: number;
