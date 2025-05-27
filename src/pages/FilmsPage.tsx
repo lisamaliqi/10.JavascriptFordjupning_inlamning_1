@@ -5,6 +5,7 @@ import { getFilms } from "../services/StarWarsAPI";
 import SearchForm from "../components/SearchForm";
 import FilmCard from "../components/cards/FilmCard";
 import Pagination from "../components/Pagination";
+import { useSearchParams } from "react-router";
 
 const FilmsPage = () => {
 
@@ -13,7 +14,10 @@ const FilmsPage = () => {
 	const [inputSearch, setInputSearch] = useState("");
 	const [searchResult, setSearchResult] = useState<FilmsResponse | null>(null);
 	const [page, setPage] = useState(1);
-    const queryRef = useRef("");
+
+	const [searchParams, setSearchParams] = useSearchParams();
+	//get "query=" from URL
+	const searchParamsQuery = searchParams.get('query'); //search?query=tesla --> searchParamsQuery = tesla
 
 
 
@@ -21,12 +25,10 @@ const FilmsPage = () => {
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
         const trimmedSearchInput = inputSearch.trim(); //remove whitespace when writing a search query
-		console.log(`Would search for "${inputSearch}"`);
+		console.log(`Searching for "${inputSearch}" ...`);
 
 		setPage(1);
-
-        //send the trimmed input as an argument to searchStarWarsInfo function
-        searchStarWarsInfo(trimmedSearchInput, page);
+		setSearchParams({ query: trimmedSearchInput })
 	};
 
 
@@ -37,9 +39,6 @@ const FilmsPage = () => {
 		setError(false);
 		setIsLoading(true);
 		setSearchResult(null);
-
-        // save searchQuery to queryRef
-		queryRef.current = searchQuery;
 
 		try {
 			const data = await getFilms(searchQuery);
@@ -63,12 +62,13 @@ const FilmsPage = () => {
 
 	//pagination with useState
 	useEffect(() => {
-		if (!queryRef.current) {
+		if (!searchParamsQuery) {
+			setSearchResult(null);
 			return;
 		};
 
-		searchStarWarsInfo(queryRef.current, page)
-	}, [page]);
+		searchStarWarsInfo(searchParamsQuery, page)
+	}, [searchParamsQuery, page]);
 
 
     //render out all the results when opening the page just once
@@ -91,19 +91,17 @@ const FilmsPage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{queryRef.current}"</p>}
+			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
 
             {searchResult && (
 				<div id="search-result">
-					<p>Showing {searchResult.total} search results for "{queryRef.current}"...</p>
+					<p>Showing {searchResult.total} search results for "{searchParamsQuery}"...</p>
 
 					<Container className="mb-3">
 						<Row className="g-4">
 							{searchResult.data.map((hit) => (
-								<Col xs={12} sm={6} md={4} lg={3} className="mb-4">
-									<FilmCard 
-										hit={hit}
-									/>
+								<Col xs={12} sm={6} md={4} lg={3} className="mb-4" key={hit.id}>
+									<FilmCard hit={hit}/>
 							  	</Col>
 							))}
 						</Row>
