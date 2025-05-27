@@ -13,12 +13,14 @@ const FilmsPage = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [inputSearch, setInputSearch] = useState("");
 	const [searchResult, setSearchResult] = useState<FilmsResponse | null>(null);
-	const [page, setPage] = useState(1);
 
 	const [searchParams, setSearchParams] = useSearchParams();
 	//get "query=" from URL
-	const searchParamsQuery = searchParams.get('query'); //search?query=tesla --> searchParamsQuery = tesla
+	const searchParamsQuery = searchParams.get('query') ?? ''; //search?query=tesla --> searchParamsQuery = tesla
 
+	//adding page number in the url
+	const currentPageQuery = searchParams.get("page") || '1';
+    const currentPage = Number(currentPageQuery);
 
 
     //function to handle submit on the form
@@ -27,8 +29,11 @@ const FilmsPage = () => {
         const trimmedSearchInput = inputSearch.trim(); //remove whitespace when writing a search query
 		console.log(`Searching for "${inputSearch}" ...`);
 
-		setPage(1);
-		setSearchParams({ query: trimmedSearchInput })
+		// setPage(1);
+		setSearchParams({ query: trimmedSearchInput, page: '1' });
+
+		//empty out input field when user submit search query
+		setInputSearch('');
 	};
 
 
@@ -60,15 +65,19 @@ const FilmsPage = () => {
 	};
 
 
+	const handlePageChange = (page: number) => {
+        setSearchParams({ query: searchParamsQuery, page: String(page) });
+    };
+
 
 	//pagination and also render out all the results when opening the page OR going pack to the "start page" when navigating forward and back-buttons in browser
 	useEffect(() => {
 		if (searchParamsQuery === null || searchParamsQuery === "") {
-			searchStarWarsInfo("", page); // Load default films
+			searchStarWarsInfo("", currentPage); // Load default films
 		} else {
-			searchStarWarsInfo(searchParamsQuery, page); // Load based on query
+			searchStarWarsInfo(searchParamsQuery, currentPage); // Load based on query
 		}
-	}, [searchParamsQuery, page]);
+	}, [searchParamsQuery, currentPage]);
 
 
 	
@@ -109,8 +118,8 @@ const FilmsPage = () => {
 							hasNextPage={searchResult.next_page_url !== null}
 							page={searchResult.current_page}
 							totalPages={searchResult.last_page}
-							onPreviousPage={() => setPage(prevValue => prevValue - 1)}
-							onNextPage={() => setPage(prevValue => prevValue + 1)}
+							onPreviousPage={() => handlePageChange(currentPage - 1)}
+							onNextPage={() => handlePageChange(currentPage + 1)}
 						/>
 					)}
 
