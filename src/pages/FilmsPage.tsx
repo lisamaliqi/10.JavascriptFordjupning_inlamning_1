@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, Col, Container, Row } from "react-bootstrap";
 import { FilmsResponse } from "../types/Films.types";
 import { getFilms } from "../services/StarWarsAPI";
@@ -41,7 +41,7 @@ const FilmsPage = () => {
 		setSearchResult(null);
 
 		try {
-			const data = await getFilms(searchQuery);
+			const data = await getFilms(searchQuery, searchPage);
 
 			// update state with search result
 			setSearchResult(data);
@@ -60,23 +60,18 @@ const FilmsPage = () => {
 	};
 
 
-	//pagination with useState
-	useEffect(() => {
-		if (!searchParamsQuery) {
-			setSearchResult(null);
-			return;
-		};
 
-		searchStarWarsInfo(searchParamsQuery, page)
+	//pagination and also render out all the results when opening the page OR going pack to the "start page" when navigating forward and back-buttons in browser
+	useEffect(() => {
+		if (searchParamsQuery === null || searchParamsQuery === "") {
+			searchStarWarsInfo("", page); // Load default films
+		} else {
+			searchStarWarsInfo(searchParamsQuery, page); // Load based on query
+		}
 	}, [searchParamsQuery, page]);
 
 
-    //render out all the results when opening the page just once
-    useEffect(() => {
-        searchStarWarsInfo("", page);
-    }, []);
-
-
+	
 
     return (
         <>
@@ -95,7 +90,7 @@ const FilmsPage = () => {
 
             {searchResult && (
 				<div id="search-result">
-					<p>Showing {searchResult.total} search results for "{searchParamsQuery}"...</p>
+					<p>Showing {searchResult.total} search {(searchResult.total == 1 ? "result" : "results")} for {(searchParamsQuery ? searchParamsQuery : 'all films')}...</p>
 
 					<Container className="mb-3">
 						<Row className="g-4">
