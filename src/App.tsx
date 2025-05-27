@@ -10,6 +10,12 @@ import PlanetsPage from "./pages/PlanetsPage";
 import SpeciesPage from "./pages/SpeciesPage";
 import StarshipsPage from "./pages/StarshipsPage";
 import VehiclesPage from "./pages/VehiclesPage";
+import FilmDetailsPage from "./pages/FilmDetailsPage";
+import PeopleDetailsPage from "./pages/PeopleDetailsPage";
+import PlanetDetailsPage from "./pages/PlanetDetailsPage";
+import SpecieDetailsPage from "./pages/SpecieDetailsPage";
+import StarshipDetailsPage from "./pages/StarshipDetailsPage";
+import VehicleDetailsPage from "./pages/VehicleDetailsPage";
 
 function App() {
 	return (
@@ -21,11 +27,17 @@ function App() {
 					<Route path="/" element={<HomePage />} />
 
 					<Route path="/films/" element={<FilmsPage />} />
+					<Route path="/films/:id" element={<FilmDetailsPage />} />
 					<Route path="/people/" element={<PeoplePage />} />
+					<Route path="/people/:id" element={<PeopleDetailsPage />} />
 					<Route path="/planets/" element={<PlanetsPage />} />
+					<Route path="/planets/:id" element={<PlanetDetailsPage />} />
 					<Route path="/species/" element={<SpeciesPage />} />
+					<Route path="/species/:id" element={<SpecieDetailsPage />} />
 					<Route path="/starships/" element={<StarshipsPage />} />
+					<Route path="/starships/:id" element={<StarshipDetailsPage />} />
 					<Route path="/vehicles/" element={<VehiclesPage />} />
+					<Route path="/vehicles/:id" element={<VehicleDetailsPage />} />
 
 					<Route path="*" element={<NotFoundPage />} />
 				</Routes>
