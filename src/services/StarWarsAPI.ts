@@ -6,6 +6,7 @@
 
 import axios from "axios";
 import { FilmsResponse } from "../types/Films.types";
+import { PeopleResponse } from "../types/People.types";
 
 
 
@@ -34,4 +35,15 @@ export const getFilms = async (query: string = "", page: number = 1) => {
 		? `/films/?search=${query}&page=${page}` //if user types in a query -> search for that query
 		: `/films/?page=${page}`; //if user DO NOT type in query -> search for all films
 	return get<FilmsResponse>(url);
+};
+
+
+/**
+ * Get all people 
+ */
+export const getPeoples = async (query: string = "", page: number = 1) => {
+	const url = query
+		? `/people/?search=${query}&page=${page}` 
+		: `/people/?page=${page}`; 
+	return get<PeopleResponse>(url);
 };
