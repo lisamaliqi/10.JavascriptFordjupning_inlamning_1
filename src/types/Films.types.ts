@@ -1,4 +1,5 @@
 import { Link } from "./Links.types";
+import { People } from "./People.types";
 
 export interface Film {
     id: number;
@@ -11,6 +12,11 @@ export interface Film {
     image_url: string;
     created: string;
     edited: string;
+    characters: People[];
+    // planets:
+    // starships: 
+    // vehicles:
+    // species:
     characters_count: number;
     planets_count: number;
     starships_count: number;
