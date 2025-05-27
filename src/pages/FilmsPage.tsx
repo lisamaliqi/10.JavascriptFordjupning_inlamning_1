@@ -4,6 +4,7 @@ import { FilmsResponse } from "../types/Films.types";
 import { getFilms } from "../services/StarWarsAPI";
 import SearchForm from "../components/SearchForm";
 import FilmCard from "../components/cards/FilmCard";
+import Pagination from "../components/Pagination";
 
 const FilmsPage = () => {
 
@@ -11,6 +12,7 @@ const FilmsPage = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [inputSearch, setInputSearch] = useState("");
 	const [searchResult, setSearchResult] = useState<FilmsResponse | null>(null);
+	const [page, setPage] = useState(1);
     const queryRef = useRef("");
 
 
@@ -21,14 +23,16 @@ const FilmsPage = () => {
         const trimmedSearchInput = inputSearch.trim(); //remove whitespace when writing a search query
 		console.log(`Would search for "${inputSearch}"`);
 
+		setPage(1);
+
         //send the trimmed input as an argument to searchStarWarsInfo function
-        searchStarWarsInfo(trimmedSearchInput);
+        searchStarWarsInfo(trimmedSearchInput, page);
 	};
 
 
 
 
-    const searchStarWarsInfo = async (searchQuery: string) => {
+    const searchStarWarsInfo = async (searchQuery: string, searchPage: number) => {
 		// reset states
 		setError(false);
 		setIsLoading(true);
@@ -57,9 +61,19 @@ const FilmsPage = () => {
 	};
 
 
+	//pagination with useState
+	useEffect(() => {
+		if (!queryRef.current) {
+			return;
+		};
+
+		searchStarWarsInfo(queryRef.current, page)
+	}, [page]);
+
+
     //render out all the results when opening the page just once
     useEffect(() => {
-        searchStarWarsInfo("");
+        searchStarWarsInfo("", page);
     }, []);
 
 
@@ -94,6 +108,19 @@ const FilmsPage = () => {
 							))}
 						</Row>
 					</Container>
+
+					{/* Only show pagination if there are any other pages that the first page */}
+					{searchResult.last_page > 1 && (
+						<Pagination 
+							hasPreviousPage={searchResult.prev_page_url !== null}
+							hasNextPage={searchResult.next_page_url !== null}
+							page={searchResult.current_page}
+							totalPages={searchResult.last_page}
+							onPreviousPage={() => setPage(prevValue => prevValue - 1)}
+							onNextPage={() => setPage(prevValue => prevValue + 1)}
+						/>
+					)}
+
 				</div>
 			)}
 		</>
