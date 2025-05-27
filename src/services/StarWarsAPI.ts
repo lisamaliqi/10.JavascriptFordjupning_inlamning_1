@@ -7,6 +7,7 @@
 import axios from "axios";
 import { FilmsResponse } from "../types/Films.types";
 import { PeopleResponse } from "../types/People.types";
+import { PlanetsResponse } from "../types/Planets.types";
 
 
 
@@ -46,4 +47,15 @@ export const getPeoples = async (query: string = "", page: number = 1) => {
 		? `/people/?search=${query}&page=${page}` 
 		: `/people/?page=${page}`; 
 	return get<PeopleResponse>(url);
+};
+
+
+/**
+ * Get all planet 
+ */
+export const getPlanets = async (query: string = "", page: number = 1) => {
+	const url = query
+		? `/planets/?search=${query}&page=${page}` 
+		: `/planets/?page=${page}`; 
+	return get<PlanetsResponse>(url);
 };
