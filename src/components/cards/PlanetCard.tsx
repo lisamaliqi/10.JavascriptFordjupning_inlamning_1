@@ -12,13 +12,6 @@ const PlanetCard: React.FC<PlanetCardProps> = ({ hit }) => {
         <Card className="d-flex flex-column h-100 mx-auto"
             style={{ alignItems: "center", width: "100%" }}
         >
-            {/* <Card.Img
-                variant="top"
-                src={hit.image_url}
-                alt={hit.name}
-                style={{ objectFit: "cover", height: "300px", maxWidth: "200px" }}
-            /> */}
-
             <Card.Body className="d-flex flex-column flex-grow-1">
                 <Card.Title style={{ textAlign: "center"}} as="h5">{hit.name}</Card.Title>
 

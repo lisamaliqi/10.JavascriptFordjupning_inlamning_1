@@ -1,8 +1,133 @@
+import { useEffect, useState } from "react";
+import { Alert, Col, Container, Row } from "react-bootstrap";
+import { getSpecies } from "../services/StarWarsAPI";
+import SearchForm from "../components/SearchForm";
+import Pagination from "../components/Pagination";
+import { useSearchParams } from "react-router";
+import PlanetCard from "../components/cards/PlanetCard";
+import { SpeciesResponse } from "../types/Species.types";
+import SpecieCard from "../components/cards/SpecieCard";
+
+
+
 const SpeciesPage = () => {
+    const [error, setError] = useState<string | false>(false);
+	const [isLoading, setIsLoading] = useState(false);
+	const [inputSearch, setInputSearch] = useState("");
+	const [searchResult, setSearchResult] = useState<SpeciesResponse | null>(null);
+
+	const [searchParams, setSearchParams] = useSearchParams();
+	//get "query=" from URL
+	const searchParamsQuery = searchParams.get('query') ?? ''; //search?query=tesla --> searchParamsQuery = tesla
+
+	//adding page number in the url
+	const currentPageQuery = searchParams.get("page") || '1';
+    const currentPage = Number(currentPageQuery);
+
+
+    //function to handle submit on the form
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+        const trimmedSearchInput = inputSearch.trim(); //remove whitespace when writing a search query
+		console.log(`Searching for "${inputSearch}" ...`);
+
+		// setPage(1);
+		setSearchParams({ query: trimmedSearchInput, page: '1' });
+
+		//empty out input field when user submit search query
+		setInputSearch('');
+	};
+
+
+
+
+    const searchStarWarsInfo = async (searchQuery: string, searchPage: number) => {
+		// reset states
+		setError(false);
+		setIsLoading(true);
+		setSearchResult(null);
+
+		try {
+			const data = await getSpecies(searchQuery, searchPage);
+
+			// update state with search result
+			setSearchResult(data);
+
+		} catch (err) {
+			// catch any error and handle it
+			console.error(`Error thrown when searching for "${searchQuery}":`, err);
+			setError(err instanceof Error
+				? err.message
+				: "An error just happened..."
+			);
+		};
+
+		// set loading to false
+		setIsLoading(false);
+	};
+
+
+	const handlePageChange = (page: number) => {
+        setSearchParams({ query: searchParamsQuery, page: String(page) });
+    };
+
+
+	//pagination and also render out all the results when opening the page OR going pack to the "start page" when navigating forward and back-buttons in browser
+	useEffect(() => {
+		if (searchParamsQuery === null || searchParamsQuery === "") {
+			searchStarWarsInfo("", currentPage); // Load default films
+		} else {
+			searchStarWarsInfo(searchParamsQuery, currentPage); // Load based on query
+		}
+	}, [searchParamsQuery, currentPage]);
+
+
+	
+
     return (
-        <div>
-            species!
-        </div>
+        <>
+            <h1>SPECIES</h1>
+
+			<SearchForm 
+				handleSubmit={handleSubmit}
+				pageName="specie"
+				setInputSearch={setInputSearch}
+				inputSearch={inputSearch}
+			/>
+        
+			{error && <Alert variant="warning">{error}</Alert>}
+
+			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+
+            {searchResult && (
+				<div id="search-result">
+					<p>Showing {searchResult.total} search {(searchResult.total == 1 ? "result" : "results")} for {(searchParamsQuery ? searchParamsQuery : 'all species')}...</p>
+
+					<Container className="mb-3">
+						<Row className="g-4">
+							{searchResult.data.map((hit) => (
+								<Col xs={12} sm={6} md={4} lg={3} className="mb-4" key={hit.id}>
+									<SpecieCard hit={hit}/>
+							  	</Col>
+							))}
+						</Row>
+					</Container>
+
+					{/* Only show pagination if there are any other pages that the first page */}
+					{searchResult.last_page > 1 && (
+						<Pagination 
+							hasPreviousPage={searchResult.prev_page_url !== null}
+							hasNextPage={searchResult.next_page_url !== null}
+							page={searchResult.current_page}
+							totalPages={searchResult.last_page}
+							onPreviousPage={() => handlePageChange(currentPage - 1)}
+							onNextPage={() => handlePageChange(currentPage + 1)}
+						/>
+					)}
+
+				</div>
+			)}
+		</>
     )
 };
 
