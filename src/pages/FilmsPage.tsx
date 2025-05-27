@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Alert, ListGroup } from "react-bootstrap";
+import { Alert, Col, Container, Row } from "react-bootstrap";
 import { FilmsResponse } from "../types/Films.types";
 import { getFilms } from "../services/StarWarsAPI";
 import SearchForm from "../components/SearchForm";
+import FilmCard from "../components/cards/FilmCard";
 
 const FilmsPage = () => {
 
@@ -82,16 +83,17 @@ const FilmsPage = () => {
 				<div id="search-result">
 					<p>Showing {searchResult.total} search results for "{queryRef.current}"...</p>
 
-					<ListGroup className="mb-3">
-						{searchResult.data.map((hit) => (
-							<ListGroup.Item  /* href={hit.url} */ key={hit.id}>
-								<h2 className="h4">{hit.title}</h2>
-								<p className="text-muted small mb-0">Episode {hit.episode_id}, directed by {hit.director}</p>
-							</ListGroup.Item>
-						))}
-					</ListGroup>
-
-
+					<Container className="mb-3">
+						<Row className="g-4">
+							{searchResult.data.map((hit) => (
+								<Col xs={12} sm={6} md={4} lg={3} className="mb-4">
+									<FilmCard 
+										hit={hit}
+									/>
+							  	</Col>
+							))}
+						</Row>
+					</Container>
 				</div>
 			)}
 		</>
