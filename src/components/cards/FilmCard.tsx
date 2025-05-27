@@ -18,7 +18,7 @@ const FilmCard: React.FC<FilmCardProps> = ({ hit }) => {
             />
 
             <Card.Body className="d-flex flex-column flex-grow-1">
-                <Card.Title as="h5">{hit.title}</Card.Title>
+                <Card.Title style={{ textAlign: "center"}} as="h5">{hit.title}</Card.Title>
 
                 <div className="mt-auto">
                     <Link to={`/films/${hit.id}`} className="btn btn-secondary w-100">
