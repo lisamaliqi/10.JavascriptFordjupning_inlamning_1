@@ -1,5 +1,6 @@
 import { Film } from "./Films.types";
 import { Link } from "./Links.types";
+import { Planet } from "./Planets.types";
 
 
 export interface People {
@@ -16,7 +17,7 @@ export interface People {
     affiliations: string[];
     created: string;
     edited: string;
-    // homeworld: 
+    homeworld: Planet;
     films: Film[]
     // species:
     // starships:
