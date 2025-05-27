@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Alert, Col, Container, Row } from "react-bootstrap";
 import { getPeoples } from "../services/StarWarsAPI";
 import SearchForm from "../components/SearchForm";
-import FilmCard from "../components/cards/FilmCard";
 import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
 import { PeopleResponse } from "../types/People.types";

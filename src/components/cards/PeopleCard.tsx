@@ -1,5 +1,4 @@
 import { Card } from "react-bootstrap";
-import { Film } from "../../types/Films.types";
 import { Link } from "react-router";
 import { People } from "../../types/People.types";
 
