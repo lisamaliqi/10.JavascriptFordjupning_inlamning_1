@@ -20,7 +20,7 @@ const PlanetCard: React.FC<PlanetCardProps> = ({ hit }) => {
                 <Card.Text>Terrain: {hit.terrain}</Card.Text>
 
                 <div className="mt-auto">
-                    <Link to={`/films/${hit.id}`} className="btn btn-secondary w-100">
+                    <Link to={`/planets/${hit.id}`} className="btn btn-secondary w-100">
                         Read more
                     </Link>
                 </div>

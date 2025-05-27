@@ -23,7 +23,7 @@ const PeopleCard: React.FC<PeopleCardProps> = ({ hit }) => {
                 <Card.Title style={{ textAlign: "center"}} as="h5">{hit.name}</Card.Title>
 
                 <div className="mt-auto">
-                    <Link to={`/films/${hit.id}`} className="btn btn-secondary w-100">
+                    <Link to={`/people/${hit.id}`} className="btn btn-secondary w-100">
                         Read more
                     </Link>
                 </div>

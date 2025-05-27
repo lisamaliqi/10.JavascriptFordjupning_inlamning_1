@@ -20,7 +20,7 @@ const SpecieCard: React.FC<SpecieCardProps> = ({ hit }) => {
                 <Card.Text>Language: {hit.language}</Card.Text>
 
                 <div className="mt-auto">
-                    <Link to={`/films/${hit.id}`} className="btn btn-secondary w-100">
+                    <Link to={`/species/${hit.id}`} className="btn btn-secondary w-100">
                         Read more
                     </Link>
                 </div>

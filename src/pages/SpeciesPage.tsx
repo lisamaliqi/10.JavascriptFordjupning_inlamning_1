@@ -4,7 +4,6 @@ import { getSpecies } from "../services/StarWarsAPI";
 import SearchForm from "../components/SearchForm";
 import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
-import PlanetCard from "../components/cards/PlanetCard";
 import { SpeciesResponse } from "../types/Species.types";
 import SpecieCard from "../components/cards/SpecieCard";
 

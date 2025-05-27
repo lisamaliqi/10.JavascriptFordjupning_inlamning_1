@@ -9,6 +9,7 @@ import { FilmsResponse } from "../types/Films.types";
 import { PeopleResponse } from "../types/People.types";
 import { PlanetsResponse } from "../types/Planets.types";
 import { SpeciesResponse } from "../types/Species.types";
+import { StarshipsResponse } from "../types/Starships.types";
 
 
 
@@ -71,4 +72,16 @@ export const getSpecies = async (query: string = "", page: number = 1) => {
 		? `/species/?search=${query}&page=${page}` 
 		: `/species/?page=${page}`; 
 	return get<SpeciesResponse>(url);
+};
+
+
+
+/**
+ * Get all starships
+ */
+export const getStarships = async (query: string = "", page: number = 1) => {
+	const url = query
+		? `/starships/?search=${query}&page=${page}` 
+		: `/starships/?page=${page}`; 
+	return get<StarshipsResponse>(url);
 };
