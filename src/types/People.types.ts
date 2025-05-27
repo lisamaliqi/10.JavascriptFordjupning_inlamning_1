@@ -2,6 +2,7 @@ import { Film } from "./Films.types";
 import { Link } from "./Links.types";
 import { Planet } from "./Planets.types";
 import { Specie } from "./Species.types";
+import { Starship } from "./Starships.types";
 
 
 export interface People {
@@ -21,7 +22,7 @@ export interface People {
     homeworld: Planet;
     films: Film[]
     species: Specie[];
-    // starships:
+    starships: Starship[];
     // vehicles:
     films_count: number;
     species_count: number; 
