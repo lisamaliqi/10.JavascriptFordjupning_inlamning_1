@@ -7,7 +7,7 @@
 import axios from "axios";
 import { Film, FilmsResponse } from "../types/Films.types";
 import { People, PeopleResponse } from "../types/People.types";
-import { PlanetsResponse } from "../types/Planets.types";
+import { Planet, PlanetsResponse } from "../types/Planets.types";
 import { SpeciesResponse } from "../types/Species.types";
 import { StarshipsResponse } from "../types/Starships.types";
 import { VehiclesResponse } from "../types/Vehicles.types";
@@ -80,6 +80,15 @@ export const getPlanets = async (query: string = "", page: number = 1) => {
 		: `/planets/?page=${page}`; 
 	return get<PlanetsResponse>(url);
 };
+
+/**
+ * Get one planet
+ */
+export const fetchPlanet = async (id: number) => {
+	return get<Planet>(`/planets/${id}`);
+};
+
+
 
 
 

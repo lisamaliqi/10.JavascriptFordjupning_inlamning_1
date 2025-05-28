@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { fetchPeople } from "../services/StarWarsAPI";
 import { Alert, Col, Container, Row } from "react-bootstrap";
 import StarshipsList from "../components/cards/listCards/StarshipsListCard";
@@ -15,7 +15,7 @@ const PeopleDetailsPage = () => {
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | false>(false);
-    const [people, setPeople] = useState<People | null>(null); //get the singular film user searched for
+    const [people, setPeople] = useState<People | null>(null); //get the singular person user searched for
 
     
 
@@ -71,7 +71,14 @@ const PeopleDetailsPage = () => {
                 <h1 className="mb-4">{people.name}</h1>
                 <Row className="align-items-start">
                     <Col md={8}>
-                        <p><strong>Homeworld:</strong> {people.homeworld.name}</p>
+                        <p><strong>Homeworld: </strong> 
+                            <Link 
+                                to={`/planets/${people.homeworld.id}`}
+                                className="text-black"
+                            >
+                                {people.homeworld.name}
+                            </Link>
+                        </p>
                         <p><strong>Birth year:</strong> {people.birth_year}</p>
                         <p><strong>Hair color:</strong> {people.hair_color}</p>
                         <p><strong>Eye color:</strong> {people.eye_color}</p>
