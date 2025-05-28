@@ -5,7 +5,7 @@
  */
 
 import axios from "axios";
-import { FilmsResponse } from "../types/Films.types";
+import { Film, FilmsResponse } from "../types/Films.types";
 import { PeopleResponse } from "../types/People.types";
 import { PlanetsResponse } from "../types/Planets.types";
 import { SpeciesResponse } from "../types/Species.types";
@@ -16,7 +16,7 @@ import { VehiclesResponse } from "../types/Vehicles.types";
 
 const instance = axios.create({
 	baseURL: "https://swapi.thehiveresistance.com/api",
-	timeout: 5000,
+	timeout: 10000,
 	headers: {
 		Accept: "application/json",
 		"Content-Type": "application/json",
@@ -40,6 +40,15 @@ export const getFilms = async (query: string = "", page: number = 1) => {
 		: `/films/?page=${page}`; //if user DO NOT type in query -> search for all films
 	return get<FilmsResponse>(url);
 };
+
+/**
+ * Get one film
+ */
+export const fetchFilm = async (id: number) => {
+	return get<Film>(`/films/${id}`);
+};
+
+
 
 
 /**
