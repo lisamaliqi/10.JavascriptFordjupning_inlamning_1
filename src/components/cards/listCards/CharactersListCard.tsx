@@ -12,7 +12,7 @@ const CharactersList: React.FC<CharactersListProps> = ({ character }) => {
         <Card className="mb-2" key={character.id}>
             <div className="card-body">
                 <Link
-                    to={`/characters/${character.id}`}
+                    to={`/people/${character.id}`}
                     className="text-black text-decoration-none"
                 >
                     {character.name}

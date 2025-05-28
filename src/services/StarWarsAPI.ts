@@ -6,7 +6,7 @@
 
 import axios from "axios";
 import { Film, FilmsResponse } from "../types/Films.types";
-import { PeopleResponse } from "../types/People.types";
+import { People, PeopleResponse } from "../types/People.types";
 import { PlanetsResponse } from "../types/Planets.types";
 import { SpeciesResponse } from "../types/Species.types";
 import { StarshipsResponse } from "../types/Starships.types";
@@ -60,6 +60,15 @@ export const getPeoples = async (query: string = "", page: number = 1) => {
 		: `/people/?page=${page}`; 
 	return get<PeopleResponse>(url);
 };
+
+/**
+ * Get one people
+ */
+export const fetchPeople = async (id: number) => {
+	return get<People>(`/people/${id}`);
+};
+
+
 
 
 /**

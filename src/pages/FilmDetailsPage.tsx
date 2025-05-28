@@ -85,6 +85,7 @@ const FilmDetailsPage = () => {
                         {film.characters.map((character) => (
                             <CharactersList 
                                 character={character}
+                                key={character.id}
                             />
                         ))}
             
@@ -93,6 +94,7 @@ const FilmDetailsPage = () => {
                         {film.planets.map((planet) => (
                             <PlanetsList 
                                 planet={planet}
+                                key={planet.id}
                             />
                         ))}
 
@@ -101,6 +103,7 @@ const FilmDetailsPage = () => {
                         {film.starships.map((starship) => (
                             <StarshipsList 
                                 starship={starship}
+                                key={starship.id}
                             />
                         ))}
 
@@ -109,6 +112,7 @@ const FilmDetailsPage = () => {
                         {film.vehicles.map((vehicle) => (
                             <VehiclesList 
                                 vehicle={vehicle}
+                                key={vehicle.id}
                             />
                         ))}
 
@@ -117,6 +121,7 @@ const FilmDetailsPage = () => {
                         {film.species.map((specie) => (
                             <SpeciesList 
                                 specie={specie}
+                                key={specie.id}
                             />
                         ))}
 
