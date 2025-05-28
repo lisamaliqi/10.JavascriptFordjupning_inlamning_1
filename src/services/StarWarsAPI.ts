@@ -10,7 +10,7 @@ import { People, PeopleResponse } from "../types/People.types";
 import { Planet, PlanetsResponse } from "../types/Planets.types";
 import { Specie, SpeciesResponse } from "../types/Species.types";
 import { Starship, StarshipsResponse } from "../types/Starships.types";
-import { VehiclesResponse } from "../types/Vehicles.types";
+import { Vehicle, VehiclesResponse } from "../types/Vehicles.types";
 
 
 
@@ -142,4 +142,11 @@ export const getVehicles = async (query: string = "", page: number = 1) => {
 		? `/vehicles/?search=${query}&page=${page}` 
 		: `/vehicles/?page=${page}`; 
 	return get<VehiclesResponse>(url);
+};
+
+/**
+ * Get one vehicle
+ */
+export const fetchVehicle = async (id: number) => {
+	return get<Vehicle>(`/vehicles/${id}`);
 };
