@@ -3,12 +3,12 @@ import { Link, NavLink } from "react-router";
 
 const Navigation = () => {
     return (
-        <Navbar expand='lg' bg="dark" variant="dark">
+        <Navbar expand='lg' variant="dark">
             <Container>
-				<Navbar.Brand as={Link} to="/">Star Wars Encyclopedia</Navbar.Brand>
+				<Navbar.Brand as={Link} to="/">STAR WARS</Navbar.Brand>
 
 				<Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
+                <Navbar.Collapse >
 					<Nav className="ms-auto">
 						<Nav.Link as={NavLink} end to="/films/">Films</Nav.Link>
 						<Nav.Link as={NavLink} end to="/people/">People</Nav.Link>
