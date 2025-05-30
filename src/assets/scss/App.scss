@@ -1,5 +1,14 @@
-$headings-margin-bottom: 0.75em;
+// $headings-margin-bottom: 0.75em;
 
 @import "bootstrap/scss/bootstrap";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
 
 @import "Navigation";
+@import "SearchForm";
+
+
+.app {
+	background: black;
+	color: white;
+	font-family: 'Orbitron', sans-serif;
+}

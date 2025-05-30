@@ -10,7 +10,7 @@ interface SearchFormProps {
 
 const SearchForm: React.FC<SearchFormProps> = ({ inputSearch, pageName, handleSubmit, setInputSearch }) => {
     return (
-        <Form className="mb-4" onSubmit={handleSubmit}>
+        <Form className="search-form mb-4" onSubmit={handleSubmit}>
             <Form.Group className="mb-3" controlId="searchQuery">
                 <Form.Label>Search for a {pageName}</Form.Label>
                 <Form.Control

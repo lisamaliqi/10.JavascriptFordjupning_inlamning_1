@@ -1,13 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
 
 
 .navbar {
     background-color: #000;
     padding: 30px 0px;
 
+    .container {
+        box-shadow: 0 0 15px #ffe81f33;
+        padding: 2rem;
+		border-radius: 12px;
+    }
+
 
     .navbar-brand {
-        font-family: 'Orbitron', sans-serif;
         font-size: 1.5rem;
         color: #ffe81f;
         letter-spacing: 3px;

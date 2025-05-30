@@ -1,0 +1,38 @@
+
+// src/components/forms/SearchForm.scss
+
+.search-form {
+    padding: 2rem;
+    border-radius: 10px;
+
+    label {
+        color: #ffe81f;
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        background-color: #000000;
+        border: 1px solid #ffe81f;
+        color: #fff;
+
+        &::placeholder {
+            color: #888;
+            font-style: italic;
+        }
+
+        &:focus {
+            box-shadow: 0 0 10px #ffe81f;
+            color: #fff;
+        }
+    }
+
+    .btn-success {
+        background-color: #ffe81f;
+        color: #000;
+
+        &:hover {
+            background-color: #fff700;
+            color: #000;
+        }
+    }
+}
