@@ -17,12 +17,12 @@ const HomePage = () => {
 
                 <div className="homepage-info d-flex justify-content-center">
                     <ListGroup horizontal="lg" className="wrapper-homepage-links flex-wrap justify-content-center">
-                        <ListGroup.Item className="homepage-links" as={Link} to="/films">Films</ListGroup.Item>
-                        <ListGroup.Item className="homepage-links" as={Link} to="/people">People</ListGroup.Item>
-                        <ListGroup.Item className="homepage-links" as={Link} to="/planets">Planets</ListGroup.Item>
-                        <ListGroup.Item className="homepage-links" as={Link} to="/species">Species</ListGroup.Item>
-                        <ListGroup.Item className="homepage-links" as={Link} to="/starships">Starships</ListGroup.Item>
-                        <ListGroup.Item className="homepage-links" as={Link} to="/vehicles">Vehicles</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/films">Films</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/people">People</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/planets">Planets</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/species">Species</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/starships">Starships</ListGroup.Item>
+                        <ListGroup.Item className="glow-btn" as={Link} to="/vehicles">Vehicles</ListGroup.Item>
                     </ListGroup>
                 </div>
             </Container>
