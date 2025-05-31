@@ -6,6 +6,7 @@ import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
 import { VehiclesResponse } from "../types/Vehicles.types";
 import VehicleCard from "../components/cards/VehicleCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 
 
@@ -96,7 +97,7 @@ const VehiclesPage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+			{isLoading && <LoadingSpinner />}
 
             {searchResult && (
 				<div id="search-result">

@@ -6,6 +6,7 @@ import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
 import { PlanetsResponse } from "../types/Planets.types";
 import PlanetCard from "../components/cards/PlanetCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 
 const PlanetsPage = () => {
@@ -95,7 +96,7 @@ const PlanetsPage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+			{isLoading && <LoadingSpinner />}
 
             {searchResult && (
 				<div id="search-result">

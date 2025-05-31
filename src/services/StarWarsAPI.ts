@@ -27,6 +27,7 @@ const instance = axios.create({
 
 const get = async <T>(endpoint: string) => {
 	const res = await instance.get<T>(endpoint);
+	await new Promise(r => setTimeout(r, 1500));
 	return res.data;
 };
 

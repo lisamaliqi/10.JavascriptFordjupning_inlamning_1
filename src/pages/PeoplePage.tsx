@@ -6,6 +6,7 @@ import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
 import { PeopleResponse } from "../types/People.types";
 import PeopleCard from "../components/cards/PeopleCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 
 
@@ -97,7 +98,7 @@ const PeoplePage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+			{isLoading && <LoadingSpinner />}
 
             {searchResult && (
 				<div id="search-result">

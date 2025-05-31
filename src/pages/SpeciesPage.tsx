@@ -6,6 +6,7 @@ import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
 import { SpeciesResponse } from "../types/Species.types";
 import SpecieCard from "../components/cards/SpecieCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 
 
@@ -96,7 +97,7 @@ const SpeciesPage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+			{isLoading && <LoadingSpinner />}
 
             {searchResult && (
 				<div id="search-result">

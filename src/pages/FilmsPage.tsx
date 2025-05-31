@@ -6,6 +6,7 @@ import SearchForm from "../components/SearchForm";
 import FilmCard from "../components/cards/FilmCard";
 import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const FilmsPage = () => {
 
@@ -95,7 +96,7 @@ const FilmsPage = () => {
         
 			{error && <Alert variant="warning">{error}</Alert>}
 
-			{isLoading && <p>Searching for "{searchParamsQuery}"</p>}
+			{isLoading && <LoadingSpinner />}
 
             {searchResult && (
 				<div id="search-result">
