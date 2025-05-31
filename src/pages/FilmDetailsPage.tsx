@@ -60,83 +60,85 @@ const FilmDetailsPage = () => {
     
 
     return (
-        <Container className="h-100 py-4">
+        <Container className="details-container">
             {error && <Alert variant="warning">{error}</Alert>}
 
             {isLoading && <p>Loading...</p>}
 
             {film && (
                 <>
-                <h1 className="mb-4">{film.title}</h1>
-                <Row className="align-items-start">
-                    <Col md={8}>
-                        <p><strong>Episode:</strong> {film.episode_id}</p>
-                        <p><strong>Release Date:</strong> {film.release_date}</p>
-                        <p><strong>Director:</strong> {film.director}</p>
-                        <p><strong>Producer:</strong> {film.producer}</p>
-                        <p><strong>Description:</strong></p>
-                        <pre className="bg-dark text-warning p-3 rounded" style={{ whiteSpace: "pre-wrap" }}>
-                            {film.opening_crawl}
-                        </pre>
+                    <h1 className="title mb-4">{film.title}</h1>
+                    <Row className="align-items-start g-4">
+                        <Col md={8}>
+                            <div className="text-light">
+								<p><strong>Episode:</strong> {film.episode_id}</p>
+								<p><strong>Release Date:</strong> {film.release_date}</p>
+								<p><strong>Director:</strong> {film.director}</p>
+								<p><strong>Producer:</strong> {film.producer}</p>
+								<p><strong>Description:</strong></p>
+								<pre className="crawl">{film.opening_crawl}</pre>
+							</div>
 
-                        <hr />
+                            <hr />
 
-                        <h4 className="card-subtitle mb-2 text-muted">Characters:</h4>
-                        {film.characters.map((character) => (
-                            <CharactersList 
-                                character={character}
-                                key={character.id}
-                            />
-                        ))}
-            
+                            {film.characters.length > 0 && (
+								<>
+									<h4 className="mt-4">Characters:</h4>
+									{film.characters.map((character) => (
+										<CharactersList character={character} key={character.id} />
+									))}
+								</>
+							)}
+                
 
-                        <h4 className="card-subtitle mb-2 text-muted">Planets:</h4>
-                        {film.planets.map((planet) => (
-                            <PlanetsList 
-                                planet={planet}
-                                key={planet.id}
-                            />
-                        ))}
-
-
-                        <h4 className="card-subtitle mb-2 text-muted">Starships:</h4>
-                        {film.starships.map((starship) => (
-                            <StarshipsList 
-                                starship={starship}
-                                key={starship.id}
-                            />
-                        ))}
+                            {film.planets.length > 0 && (
+								<>
+									<h4 className="mt-4">Planets:</h4>
+									{film.planets.map((planet) => (
+										<PlanetsList planet={planet} key={planet.id} />
+									))}
+								</>
+							)}
 
 
-                        <h4 className="card-subtitle mb-2 text-muted">Vehicles:</h4>
-                        {film.vehicles.map((vehicle) => (
-                            <VehiclesList 
-                                vehicle={vehicle}
-                                key={vehicle.id}
-                            />
-                        ))}
+                            {film.starships.length > 0 && (
+								<>
+									<h4 className="mt-4">Starships:</h4>
+									{film.starships.map((starship) => (
+										<StarshipsList starship={starship} key={starship.id} />
+									))}
+								</>
+							)}
 
 
-                        <h4 className="card-subtitle mb-2 text-muted">Species:</h4>
-                        {film.species.map((specie) => (
-                            <SpeciesList 
-                                specie={specie}
-                                key={specie.id}
-                            />
-                        ))}
+                            {film.vehicles.length > 0 && (
+								<>
+									<h4 className="mt-4">Vehicles:</h4>
+									{film.vehicles.map((vehicle) => (
+										<VehiclesList vehicle={vehicle} key={vehicle.id} />
+									))}
+								</>
+							)}
 
 
-                    </Col>
+                            {film.species.length > 0 && (
+								<>
+									<h4 className="mt-4">Species:</h4>
+									{film.species.map((specie) => (
+										<SpeciesList specie={specie} key={specie.id} />
+									))}
+								</>
+							)}
+                        </Col>
 
-                    <Col md={4}>
-                    <img
-                        src={film.image_url}
-                        alt={film.title}
-                        className="img-fluid rounded shadow"
-                        style={{ maxHeight: "100%", objectFit: "cover", width: "100%" }}
-                    />
-                    </Col>
-                </Row>
+                        <Col md={4}>
+                        <img
+                            src={film.image_url}
+                            alt={film.title}
+                            className="details-img"
+                        />
+                        </Col>
+                    </Row>
                 </>
             )}
         </Container>

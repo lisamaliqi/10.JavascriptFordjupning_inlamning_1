@@ -35,7 +35,7 @@
     }
 
     .card-link {
-        color: #ffe81f;
+        color: #fff;
         
         text-decoration: none;
         font-size: 1.1rem;
@@ -43,8 +43,8 @@
         display: block;
     
         &:hover {
-            color: #fff;
-            text-shadow: 0 0 5px #ffe81f;
+            color: #ffe81f;
+            text-shadow: 0 0 10px #ffe81f;
         }
     }
 }

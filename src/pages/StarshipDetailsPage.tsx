@@ -58,42 +58,45 @@ const StarshipDetailsPage = () => {
     
 
     return (
-        <Container className="h-100 py-4">
+        <Container className="details-container">
             {error && <Alert variant="warning">{error}</Alert>}
 
             {isLoading && <p>Loading...</p>}
 
             {starship && (
                 <>
-                <h1 className="mb-4">{starship.name}</h1>
-                <Row className="align-items-start">
-                    <Col md={8}>
-                        <p><strong>Model:</strong> {starship.model}</p>
-                        <p><strong>Crew:</strong> {starship.crew}</p>
-                        <p><strong>Passengers:</strong> {starship.passengers}</p>
-                        <p><strong>Manufacturer:</strong> {starship.manufacturer}</p>
+                    <h1 className="title mb-4">{starship.name}</h1>
+                    <Row className="align-items-start g-4">
+                        <Col md={8}>
+                            <div className="text-light">
+                                <p><strong>Model:</strong> {starship.model}</p>
+                                <p><strong>Crew:</strong> {starship.crew}</p>
+                                <p><strong>Passengers:</strong> {starship.passengers}</p>
+                                <p><strong>Manufacturer:</strong> {starship.manufacturer}</p>
+                            </div>
 
-                        <hr />
+                            <hr />
 
-                        <h4 className="card-subtitle mb-2 text-muted">Pilots:</h4>
-                        {starship.pilots.map((character) => (
-                            <CharactersList 
-                                character={character}
-                                key={character.id}
-                            />
-                        ))}
-            
+                            {starship.pilots.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Pilots:</h4>
+                                    {starship.pilots.map((character) => (
+                                        <CharactersList character={character} key={character.id}/>
+                                    ))}
+                                </>
+                            )}
+                
 
-                        <h4 className="card-subtitle mb-2 text-muted">Films:</h4>
-                        {starship.films.map((film) => (
-                            <FilmsList 
-                                film={film}
-                                key={film.id}
-                            />
-                        ))}
-
-                    </Col>
-                </Row>
+                            {starship.films.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Films:</h4>
+                                    {starship.films.map((film) => (
+                                        <FilmsList film={film} key={film.id}/>
+                                    ))}
+                                </>
+                            )}
+                        </Col>
+                    </Row>
                 </>
             )}
         </Container>

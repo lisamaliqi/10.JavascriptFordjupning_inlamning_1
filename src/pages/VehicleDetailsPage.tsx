@@ -59,40 +59,43 @@ const VehicleDetailsPage = () => {
     
 
     return (
-        <Container className="h-100 py-4">
+        <Container className="details-container">
             {error && <Alert variant="warning">{error}</Alert>}
 
             {isLoading && <p>Loading...</p>}
 
             {vehicle && (
                 <>
-                <h1 className="mb-4">{vehicle.name}</h1>
-                <Row className="align-items-start">
+                <h1 className="title mb-4">{vehicle.name}</h1>
+                <Row className="align-items-start g-4">
                     <Col md={8}>
-                        <p><strong>Model:</strong> {vehicle.model}</p>
-                        <p><strong>Crew:</strong> {vehicle.crew}</p>
-                        <p><strong>Passengers:</strong> {vehicle.passengers}</p>
-                        <p><strong>Manufacturer:</strong> {vehicle.manufacturer}</p>
+                        <div className="text-light">
+                            <p><strong>Model:</strong> {vehicle.model}</p>
+                            <p><strong>Crew:</strong> {vehicle.crew}</p>
+                            <p><strong>Passengers:</strong> {vehicle.passengers}</p>
+                            <p><strong>Manufacturer:</strong> {vehicle.manufacturer}</p>
+                        </div>
 
                         <hr />
 
-                        <h4 className="card-subtitle mb-2 text-muted">Pilots:</h4>
-                        {vehicle.pilots.map((character) => (
-                            <CharactersList 
-                                character={character}
-                                key={character.id}
-                            />
-                        ))}
-            
+                        {vehicle.pilots.length > 0 && (
+                            <>
+                                <h4 className="mt-4">Pilots:</h4>
+                                {vehicle.pilots.map((character) => (
+                                    <CharactersList character={character} key={character.id}/>
+                                ))}
+                            </>
+                        )}
 
-                        <h4 className="card-subtitle mb-2 text-muted">Films:</h4>
-                        {vehicle.films.map((film) => (
-                            <FilmsList 
-                                film={film}
-                                key={film.id}
-                            />
-                        ))}
 
+                        {vehicle.films.length > 0 && (
+                            <>
+                                <h4 className="mt-4">Films:</h4>
+                                {vehicle.films.map((film) => (
+                                    <FilmsList film={film} key={film.id}/>
+                                ))}
+                            </>
+                        )}
                     </Col>
                 </Row>
                 </>

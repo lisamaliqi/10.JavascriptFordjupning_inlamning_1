@@ -57,50 +57,58 @@ const SpecieDetailsPage = () => {
     
 
     return (
-        <Container className="h-100 py-4">
+        <Container className="details-container">
             {error && <Alert variant="warning">{error}</Alert>}
 
             {isLoading && <p>Loading...</p>}
 
             {specie && (
                 <>
-                <h1 className="mb-4">{specie.name}</h1>
-                <Row className="align-items-start">
-                    <Col md={8}>
-                        <p><strong>Homeworld: </strong> 
-                            <Link 
-                                to={`/planets/${specie.homeworld.id}`}
-                                className="text-black"
-                            >
-                                {specie.homeworld.name}
-                            </Link>
-                        </p>
-                        <p><strong>Classification:</strong> {specie.classification}</p>
-                        <p><strong>Designation:</strong> {specie.designation}</p>
-                        <p><strong>Average lifespan:</strong> {specie.average_lifespan}</p>
-                        <p><strong>Language:</strong> {specie.language}</p>
+                    <h1 className="title mb-4">{specie.name}</h1>
+                    <Row className="align-items-start g-4">
+                        <Col md={8}>
+                            <div className="text-light">
+                                <p><strong>Homeworld: </strong> 
+                                    {specie.homeworld ? (
+                                        <Link 
+                                            to={`/planets/${specie.homeworld.id}`}
+                                            className="text-light"
+                                        >
+                                            {specie.homeworld.name}
+                                        </Link>
 
-                        <hr />
+                                    ) : (
+                                        'Unknown'
+                                    )}
+                                </p>
+                                <p><strong>Classification:</strong> {specie.classification}</p>
+                                <p><strong>Designation:</strong> {specie.designation}</p>
+                                <p><strong>Average lifespan:</strong> {specie.average_lifespan}</p>
+                                <p><strong>Language:</strong> {specie.language}</p>
+                            </div>
 
-                        <h4 className="card-subtitle mb-2 text-muted">Characters:</h4>
-                        {specie.people.map((character) => (
-                            <CharactersList 
-                                character={character}
-                                key={character.id}
-                            />
-                        ))}
-            
+                            <hr />
 
-                        <h4 className="card-subtitle mb-2 text-muted">Films:</h4>
-                        {specie.films.map((film) => (
-                            <FilmsList 
-                                film={film}
-                                key={film.id}
-                            />
-                        ))}
+                            {specie.people.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Characters:</h4>
+                                    {specie.people.map((character) => (
+                                        <CharactersList character={character} key={character.id}/>
+                                    ))}
+                                </>
+                            )}
 
-                    </Col>
-                </Row>
+
+                            {specie.films.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Films:</h4>
+                                    {specie.films.map((film) => (
+                                        <FilmsList film={film} key={film.id}/>
+                                    ))}
+                                </>
+                            )}
+                        </Col>
+                    </Row>
                 </>
             )}
         </Container>

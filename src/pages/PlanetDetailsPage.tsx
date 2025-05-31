@@ -58,43 +58,47 @@ const PlanetDetailsPage = () => {
     
 
     return (
-        <Container className="h-100 py-4">
+        <Container className="details-container">
             {error && <Alert variant="warning">{error}</Alert>}
 
             {isLoading && <p>Loading...</p>}
 
             {planet && (
                 <>
-                <h1 className="mb-4">{planet.name}</h1>
-                <Row className="align-items-start">
-                    <Col md={8}>
-                        <p><strong>Population:</strong> {planet.population}</p>
-                        <p><strong>Climate:</strong> {planet.climate}</p>
-                        <p><strong>Terrain:</strong> {planet.terrain}</p>
-                        <p><strong>Rotation period:</strong> {planet.rotation_period}</p>
-                        <p><strong>Orbital period:</strong> {planet.orbital_period}</p>
+                    <h1 className="title mb-4">{planet.name}</h1>
+                    <Row className="align-items-start g-4">
+                        <Col md={8}>
+                            <div className="text-light">
+                                <p><strong>Population:</strong> {planet.population}</p>
+                                <p><strong>Climate:</strong> {planet.climate}</p>
+                                <p><strong>Terrain:</strong> {planet.terrain}</p>
+                                <p><strong>Rotation period:</strong> {planet.rotation_period}</p>
+                                <p><strong>Orbital period:</strong> {planet.orbital_period}</p>
+                            </div>
 
-                        <hr />
+                            <hr />
 
-                        <h4 className="card-subtitle mb-2 text-muted">Characters:</h4>
-                        {planet.residents.map((character) => (
-                            <CharactersList 
-                                character={character}
-                                key={character.id}
-                            />
-                        ))}
-            
+                            {planet.residents.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Characters:</h4>
+                                    {planet.residents.map((character) => (
+                                        <CharactersList character={character} key={character.id}/>
+                                    ))}
+                                </>
+                            )}
+                
 
-                        <h4 className="card-subtitle mb-2 text-muted">Films:</h4>
-                        {planet.films.map((film) => (
-                            <FilmsList 
-                                film={film}
-                                key={film.id}
-                            />
-                        ))}
+                            {planet.films.length > 0 && (
+                                <>
+                                    <h4 className="mt-4">Films:</h4>
+                                    {planet.films.map((film) => (
+                                        <FilmsList film={film} key={film.id}/>
+                                    ))}
+                                </>
+                            )}
 
-                    </Col>
-                </Row>
+                        </Col>
+                    </Row>
                 </>
             )}
         </Container>

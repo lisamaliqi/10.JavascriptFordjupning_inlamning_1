@@ -1,0 +1,37 @@
+.details-container {
+    .title {
+        font-size: 3rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    strong {
+        color: #ffe81f;
+    }
+    
+    .crawl {
+        background-color: #111;
+        color: #ffe81f;
+        padding: 1rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    hr {
+        color: #ffe81f;
+    }
+
+    h4 {
+        color: #ffe81f;
+    }
+    
+    .details-img {
+        max-height: 100%;
+        object-fit: cover;
+        width: 100%;
+        border: 2px solid #ffe81f;
+        border-radius: 8px;
+    }
+}
+
