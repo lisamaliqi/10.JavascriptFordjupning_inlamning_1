@@ -9,11 +9,11 @@ interface SpeciesListProps {
 
 const SpeciesList: React.FC<SpeciesListProps> = ({ specie }) => {
     return (
-        <Card className="mb-2" key={specie.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={specie.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/species/${specie.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link"
                 >
                     {specie.name}
                 </Link>

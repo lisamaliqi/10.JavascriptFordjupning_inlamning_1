@@ -9,11 +9,11 @@ interface FilmsListProps {
 
 const FilmsList: React.FC<FilmsListProps> = ({ film }) => {
     return (
-        <Card className="mb-2" key={film.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={film.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/films/${film.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link" 
                 >
                     {film.title}
                 </Link>

@@ -9,11 +9,11 @@ interface StarshipsListProps {
 
 const StarshipsList: React.FC<StarshipsListProps> = ({ starship }) => {
     return (
-        <Card className="mb-2" key={starship.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={starship.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/starships/${starship.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link"
                 >
                     {starship.name}
                 </Link>

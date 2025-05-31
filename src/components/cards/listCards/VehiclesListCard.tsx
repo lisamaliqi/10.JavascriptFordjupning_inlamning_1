@@ -9,11 +9,11 @@ interface VehiclesListProps {
 
 const VehiclesList: React.FC<VehiclesListProps> = ({ vehicle }) => {
     return (
-        <Card className="mb-2" key={vehicle.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={vehicle.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/vehicles/${vehicle.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link"
                 >
                     {vehicle.name}
                 </Link>

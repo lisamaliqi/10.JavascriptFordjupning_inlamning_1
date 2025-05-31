@@ -9,11 +9,11 @@ interface PlanetsListProps {
 
 const PlanetsList: React.FC<PlanetsListProps> = ({ planet }) => {
     return (
-        <Card className="mb-2" key={planet.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={planet.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/planets/${planet.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link"
                 >
                     {planet.name}
                 </Link>

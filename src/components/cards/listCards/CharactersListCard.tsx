@@ -9,11 +9,11 @@ interface CharactersListProps {
 
 const CharactersList: React.FC<CharactersListProps> = ({ character }) => {
     return (
-        <Card className="mb-2" key={character.id}>
-            <div className="card-body">
+        <Card className="text-light mb-2" key={character.id}>
+            <div className="card-body p-3">
                 <Link
                     to={`/people/${character.id}`}
-                    className="text-black text-decoration-none"
+                    className="card-link"
                 >
                     {character.name}
                 </Link>

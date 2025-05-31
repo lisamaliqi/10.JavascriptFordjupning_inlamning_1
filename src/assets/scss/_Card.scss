@@ -33,4 +33,18 @@
             color: #ffe81f;
         }
     }
+
+    .card-link {
+        color: #ffe81f;
+        
+        text-decoration: none;
+        font-size: 1.1rem;
+        letter-spacing: 1.5px;
+        display: block;
+    
+        &:hover {
+            color: #fff;
+            text-shadow: 0 0 5px #ffe81f;
+        }
+    }
 }
