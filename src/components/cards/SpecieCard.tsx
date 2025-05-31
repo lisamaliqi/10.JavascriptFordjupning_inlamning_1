@@ -9,21 +9,17 @@ interface SpecieCardProps {
 
 const SpecieCard: React.FC<SpecieCardProps> = ({ hit }) => {
     return (
-        <Card className="d-flex flex-column h-100 mx-auto"
-            style={{ alignItems: "center", width: "100%" }}
-        >
-            <Card.Body className="d-flex flex-column flex-grow-1">
-                <Card.Title style={{ textAlign: "center"}} as="h5">{hit.name}</Card.Title>
+        <Card className="text-light h-100">
+            <Card.Body className="d-flex flex-column justify-content-between">
+                <Card.Title className="card-title" as="h5">{hit.name}</Card.Title>
 
-                <Card.Text>Classification: {hit.classification}</Card.Text>
-                <Card.Text>Designation: {hit.designation}</Card.Text>
-                <Card.Text>Language: {hit.language}</Card.Text>
+                <Card.Text><strong>Classification:</strong> {hit.classification}</Card.Text>
+                <Card.Text><strong>Designation:</strong> {hit.designation}</Card.Text>
+                <Card.Text><strong>Language:</strong> {hit.language}</Card.Text>
 
-                <div className="mt-auto">
-                    <Link to={`/species/${hit.id}`} className="btn btn-secondary w-100">
-                        Read more
-                    </Link>
-                </div>
+                <Link to={`/planets/${hit.id}`} className="btn glow-btn mt-3">
+                    Read more
+                </Link>
             </Card.Body>
         </Card>
     )

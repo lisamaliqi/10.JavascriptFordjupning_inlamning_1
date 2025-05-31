@@ -9,24 +9,20 @@ interface FilmCardProps {
 
 const FilmCard: React.FC<FilmCardProps> = ({ hit }) => {
     return (
-        <Card className="d-flex flex-column h-100 mx-auto"
-            style={{ alignItems: "center", width: "100%" }}
-        >
+        <Card className="text-light h-100">
             <Card.Img
                 variant="top"
                 src={hit.image_url}
                 alt={hit.title}
-                style={{ objectFit: "cover", height: "300px", maxWidth: "200px" }}
+                className="card-img"
             />
 
-            <Card.Body className="d-flex flex-column flex-grow-1">
-                <Card.Title style={{ textAlign: "center"}} as="h5">{hit.title}</Card.Title>
+            <Card.Body className="d-flex flex-column justify-content-between"> 
+                <Card.Title  className="card-title" as="h5">{hit.title}</Card.Title>
 
-                <div className="mt-auto">
-                    <Link to={`/films/${hit.id}`} className="btn btn-secondary w-100">
-                        Read more
-                    </Link>
-                </div>
+                <Link to={`/films/${hit.id}`} className="btn glow-btn mt-3">
+                    Read more
+                </Link>
             </Card.Body>
         </Card>
     )

@@ -9,21 +9,17 @@ interface StarshipCardProps {
 
 const StarshipCard: React.FC<StarshipCardProps> = ({ hit }) => {
     return (
-        <Card className="d-flex flex-column h-100 mx-auto"
-            style={{ alignItems: "center", width: "100%" }}
-        >
-            <Card.Body className="d-flex flex-column flex-grow-1">
-                <Card.Title style={{ textAlign: "center"}} as="h5">{hit.name}</Card.Title>
+        <Card className="text-light h-100">
+            <Card.Body className="d-flex flex-column justify-content-between">
+                <Card.Title className="card-title" as="h5">{hit.name}</Card.Title>
 
-                <Card.Text>Model: {hit.model}</Card.Text>
-                <Card.Text>Starship class: {hit.starship_class}</Card.Text>
-                <Card.Text>Manufacturer: {hit.manufacturer}</Card.Text>
+                <Card.Text><strong>Model:</strong> {hit.model}</Card.Text>
+                <Card.Text><strong>Starship class:</strong> {hit.starship_class}</Card.Text>
+                <Card.Text><strong>Manufacturer:</strong> {hit.manufacturer}</Card.Text>
 
-                <div className="mt-auto">
-                    <Link to={`/starships/${hit.id}`} className="btn btn-secondary w-100">
-                        Read more
-                    </Link>
-                </div>
+                <Link to={`/planets/${hit.id}`} className="btn glow-btn mt-3">
+                    Read more
+                </Link>
             </Card.Body>
         </Card>
     )
