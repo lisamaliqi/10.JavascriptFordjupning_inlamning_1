@@ -1,0 +1,45 @@
+
+.pagination {
+	padding: 15px 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+
+	//when in mobile view, stack buttons and page on each other
+	@media (max-width: 575px) {
+		flex-direction: column;
+		text-align: center;
+	}
+}
+
+.glow-btn {
+	background-color: #000;
+	border: 1px solid #ffe81f;
+	color: #ffe81f;
+	transition: all 0.3s ease-in-out;
+	letter-spacing: 2px;
+
+	&:hover {
+		background-color: #ffe81f;
+		color: #000;
+		box-shadow: 0 0 10px #ffe81f, 0 0 20px #ffe81f;
+	}
+
+	&:disabled {
+		border-color: #444;
+		color: #777;
+		background-color: #222;
+	}
+}
+
+.page {
+	font-size: 1.2rem;
+	letter-spacing: 2px;
+
+	//when in mobile view, move page number over buttons
+	@media (max-width: 575px) {
+		order: -1;
+	}
+}
