@@ -17,7 +17,7 @@ const SpecieCard: React.FC<SpecieCardProps> = ({ hit }) => {
                 <Card.Text><strong>Designation:</strong> {hit.designation}</Card.Text>
                 <Card.Text><strong>Language:</strong> {hit.language}</Card.Text>
 
-                <Link to={`/planets/${hit.id}`} className="btn glow-btn mt-3">
+                <Link to={`/species/${hit.id}`} className="btn glow-btn mt-3">
                     Read more
                 </Link>
             </Card.Body>

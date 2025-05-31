@@ -17,7 +17,7 @@ const StarshipCard: React.FC<StarshipCardProps> = ({ hit }) => {
                 <Card.Text><strong>Starship class:</strong> {hit.starship_class}</Card.Text>
                 <Card.Text><strong>Manufacturer:</strong> {hit.manufacturer}</Card.Text>
 
-                <Link to={`/planets/${hit.id}`} className="btn glow-btn mt-3">
+                <Link to={`/starships/${hit.id}`} className="btn glow-btn mt-3">
                     Read more
                 </Link>
             </Card.Body>

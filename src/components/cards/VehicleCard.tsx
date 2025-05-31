@@ -17,7 +17,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ hit }) => {
                 <Card.Text><strong>Vehicle class:</strong> {hit.vehicle_class}</Card.Text>
                 <Card.Text><strong>Manufacturer:</strong> {hit.manufacturer}</Card.Text>
 
-                <Link to={`/planets/${hit.id}`} className="btn glow-btn mt-3">
+                <Link to={`/vehicles/${hit.id}`} className="btn glow-btn mt-3">
                     Read more
                 </Link>
             </Card.Body>
